@@ -82,7 +82,7 @@ const nf=v=>String(Math.round((+v||0)*100)/100).replace('.',',');
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 const limpaCod=c=>String(c||'').replace(/[^0-9A-Za-z]/g,'');
 const CHAVE=(new URLSearchParams(location.search).get('k')||'').trim();
-const MSG={cartao_invalido:'Este QR code não é de um cartão válido da Adega.',comanda_fechada:'Este cartão não está com uma comanda aberta. Fale com o caixa.',pedido_invalido:'Pedido inválido. Confira as quantidades.',muitos_pedidos:'Você já tem pedidos esperando o caixa. Aguarde a confirmação.',somente_ver:'Por este link dá só para acompanhar. Para pedir, fale no balcão.'};
+const MSG={cartao_invalido:'Este QR code não é de um cartão válido da Adega.',comanda_fechada:'Este cartão não está com uma comanda aberta. Fale com o caixa.',pedido_invalido:'Pedido inválido. Confira as quantidades.',muitos_pedidos:'Você já tem pedidos esperando o caixa. Aguarde a confirmação.',somente_ver:'Por este link dá só para acompanhar. Para pedir, fale no balcão.',valor_invalido:'Informe o valor que você pagou.'};
 const S={d:null,pend:[],enviando:false,erro:'',busca:'',lista:false};
 let TT=0;function toast(m,err){const t=$('#toast');t.textContent=m;t.className='toast on'+(err?' err':'');clearTimeout(TT);TT=setTimeout(()=>t.className='toast',err?4200:2400)}
 function vibra(ms){try{navigator.vibrate&&navigator.vibrate(ms||50)}catch(e){}}
@@ -115,8 +115,17 @@ async function copiarPix(){const c=S.d&&S.d.dados&&S.d.dados.pix;if(!c)return;tr
 function pixHTML(c){const p=c.pix;if(!p||!p.copia)return '';return `<div class="pix"><b>Pagar com Pix · ${fm(c.tot)}</b>
  <div><div class="qr" id="pixQR" data-c="${esc(p.copia)}"><span class="sub" style="line-height:1.4">Gerando QR…</span></div></div>
  <button class="btn pri" data-a="pix">Copiar Pix copia e cola</button>
+ <button class="btn" style="margin-top:8px" data-a="paguei">✓ Já paguei — avisar o caixa</button>
  ${p.chave?`<div class="chave" style="margin-top:10px">Chave Pix: <b>${esc(p.chave)}</b></div>`:''}
- <div class="sub" style="margin-top:8px">O valor é o total de agora. Depois de pagar, mostre o comprovante no caixa para dar baixa na comanda.</div></div>`}
+ <div class="sub" style="margin-top:8px">O valor é o total de agora. Depois de pagar, toque em “Já paguei” para o caixa conferir e dar baixa.</div></div>`}
+function jaPaguei(){const c=(S.d&&S.d.dados)||{};const ov=document.createElement('div');ov.className='ov';
+ ov.innerHTML=`<div class="sheet"><h2>Avisar o pagamento</h2><div class="sub">Quanto você pagou por Pix? O caixa confere no extrato e dá baixa na comanda.</div>
+  <input class="busca" id="jpValor" inputmode="decimal" value="${(+c.tot||0).toFixed(2).replace('.',',')}" style="font-size:22px;font-weight:700">
+  <div class="row"><button class="btn" data-x="1">Cancelar</button><button class="btn pri" data-ok="1">Avisar o caixa</button></div></div>`;
+ document.body.appendChild(ov);const i=ov.querySelector('#jpValor');setTimeout(()=>{i.focus();i.select()},50);
+ ov.addEventListener('click',async e=>{if(e.target===ov||e.target.closest('[data-x]')){ov.remove();return}if(!e.target.closest('[data-ok]'))return;
+  const v=Math.round(parseFloat(String(i.value).replace(/\./g,'').replace(',','.'))*100)/100;if(!(v>0)){toast('Informe o valor que você pagou.',true);return}
+  ov.remove();try{await rpc('comanda_avisar_pago',{p_chave:CHAVE,p_valor:v});vibra([40,60,40]);toast('Aviso enviado! O caixa vai conferir o Pix.');await carregar(true)}catch(err){toast(err.message,true)}})}
 /* ---------- câmera ---------- */
 let SC=null;
 function carregarZXing(){if(window.ZXing)return Promise.resolve(window.ZXing);return new Promise((ok,err)=>{const s=document.createElement('script');s.src=ZXING;s.onload=()=>window.ZXing?ok(window.ZXing):err(new Error('x'));s.onerror=()=>err(new Error('x'));document.head.appendChild(s)})}
@@ -133,7 +142,7 @@ function lido(code){if(!SC)return;const agora=Date.now();if(code===SC.ult&&agora
  if(!p){vibra([30,40,30]);b.style.color='#ffb3b3';b.textContent='Produto não encontrado. Peça ao atendente.';return}
  if(p.sab&&p.sab.length){fecharCamera();sabores(p);return}addPend(p);b.style.color='#7ff0b0';const q=S.pend.filter(i=>i.pid===p.id).reduce((t,i)=>t+i.q,0);b.textContent=`✓ ${p.nome}${q>1?' ('+q+')':''} · ${fm(p.preco)}`}
 /* ---------- tela ---------- */
-const ST={novo:'Esperando o caixa',aceito:'Lançado na comanda',recusado:'Recusado'};
+const ST={novo:'Esperando o caixa',aceito:'Lançado na comanda',recusado:'Recusado'};const STP={novo:'Pagamento avisado · o caixa vai conferir',aceito:'Pagamento confirmado pelo caixa',recusado:'Pagamento não confirmado'};
 function render(){const app=$('#app');const d=S.d;
  if(!d){app.innerHTML=`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><small>ADEGA DO EDU</small><h1>Minha comanda</h1></div></div><main><div class="vazio">${esc(S.erro||'Carregando…')}</div></main>`;return}
  const n=String(d.n).padStart(2,'0');const pessoal=d.n>=100000;
@@ -146,7 +155,7 @@ function render(){const app=$('#app');const d=S.d;
   ${S.erro?`<div class="vazio" style="color:var(--danger)">${esc(S.erro)}</div>`:''}
   ${ver?(c.desde?`<div class="sub" style="margin-top:8px">Comanda aberta desde ${dia(c.desde)}.</div>`:''):`<div class="row" style="margin-top:14px"><button class="btn pri" data-a="cam">📷 Ler produto</button><button class="btn" data-a="lista">Procurar pelo nome</button></div>
   <div class="sub" style="margin-top:8px">Os itens que você pedir aparecem aqui assim que o caixa confirmar.</div>`}
-  ${ps.length?`<div class="h2">Seus pedidos</div>${ps.slice(0,5).map(p=>`<div class="ped"><div class="st ${esc(p.status)}">${esc(ST[p.status]||p.status)}${p.status==='recusado'&&p.resposta?' · '+esc(p.resposta):''}</div><div>${(p.itens||[]).map(it=>{const pr=prods().find(x=>x.id===it.pid);return esc(nf(it.q)+'× '+(pr?pr.nome:'produto')+(it.sabor?' · '+it.sabor:''))}).join(', ')}</div></div>`).join('')}`:''}
+  ${ps.length?`<div class="h2">${ps.every(p=>p.tipo==='pago')?'Seus avisos':'Seus pedidos'}</div>${ps.slice(0,5).map(p=>p.tipo==='pago'?`<div class="ped"><div class="st ${esc(p.status)}">${esc(STP[p.status]||p.status)}${p.status==='recusado'&&p.resposta?' · '+esc(p.resposta):''}</div><div>Pix de ${fm(p.valor)}</div></div>`:`<div class="ped"><div class="st ${esc(p.status)}">${esc(ST[p.status]||p.status)}${p.status==='recusado'&&p.resposta?' · '+esc(p.resposta):''}</div><div>${(p.itens||[]).map(it=>{const pr=prods().find(x=>x.id===it.pid);return esc(nf(it.q)+'× '+(pr?pr.nome:'produto')+(it.sabor?' · '+it.sabor:''))}).join(', ')}</div></div>`).join('')}`:''}
   <div class="h2">Na comanda (${nf(c.qtd||0)})</div>
   ${(c.itens||[]).length?(grupos.length>1||ver?grupos.map(g=>`<div class="sub" style="margin:12px 0 4px;font-weight:700">${g.d?dia(g.d):'Sem data'} · ${fm(g.its.reduce((t,i)=>t+i.q*i.v,0))}</div><div class="itens">${g.its.map(i=>`<div class="it"><span>${nf(i.q)}× ${esc(i.nome)}</span><span class="v">${fm(i.q*i.v)}</span></div>`).join('')}</div>`).join(''):`<div class="itens">${c.itens.map(i=>`<div class="it"><span>${nf(i.q)}× ${esc(i.nome)}</span><span class="v">${fm(i.q*i.v)}</span></div>`).join('')}</div>`):'<div class="vazio">Nada lançado ainda.</div>'}
   ${ver?'':pixHTML(c)}
@@ -154,7 +163,7 @@ function render(){const app=$('#app');const d=S.d;
   ${S.pend.length?`<div class="barra"><div class="in">${S.pend.map((i,ix)=>`<div class="pl"><span class="n">${esc(i.nome)}<br><small class="sub">${fm(i.preco)}</small></span><span class="q"><button data-m="${ix}">−</button><b>${nf(i.q)}</b><button data-pl="${ix}">+</button></span></div>`).join('')}
   <button class="btn pri" style="margin-top:10px" data-a="enviar" ${S.enviando?'disabled':''}>${S.enviando?'Enviando…':`Enviar pedido · ${nf(pq)} ${pq>1?'itens':'item'} · ${fm(pt)}`}</button></div></div>`:''}`}
 const _render=render;render=function(){_render();desenharPix()};
-document.addEventListener('click',e=>{const t=e.target;const a=t.closest('[data-a]');if(a){const v=a.dataset.a;if(v==='cam')abrirCamera();else if(v==='lista')listaProdutos();else if(v==='enviar')enviar();else if(v==='pix')copiarPix();return}
+document.addEventListener('click',e=>{const t=e.target;const a=t.closest('[data-a]');if(a){const v=a.dataset.a;if(v==='cam')abrirCamera();else if(v==='lista')listaProdutos();else if(v==='enviar')enviar();else if(v==='pix')copiarPix();else if(v==='paguei')jaPaguei();return}
  const m=t.closest('[data-m]');if(m){const i=S.pend[+m.dataset.m];if(i){i.q--;if(i.q<=0)S.pend.splice(+m.dataset.m,1);render()}return}
  const pl=t.closest('[data-pl]');if(pl){const i=S.pend[+pl.dataset.pl];if(i){i.q++;render()}}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar(true)});
