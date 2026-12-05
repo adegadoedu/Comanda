@@ -148,7 +148,7 @@ async function desenharPix(){const el=document.getElementById('pixQR');if(!el)re
 async function copiarPix(){const c=S.d&&S.d.dados&&S.d.dados.pix;if(!c)return;S.parte=0;copiarTexto(c.copia,'Pix copia e cola copiado. Cole no app do seu banco.')}
 function devido(c){return c.falta!=null?+c.falta:(+c.tot||0)}
 function credHTML(cr,titulo,aberto){if(!cr||!(cr.hist||[]).length)return '';const dia=x=>{const m=String(x||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]:''};
- return `<div class="h2">${titulo}</div><div class="pagos">${cr.hist.concat(aberto?[aberto]:[]).map(h=>{const venda=h.num&&h.tot!=null;
+ return `<div class="h2">${titulo}</div><div class="pagos">${cr.hist.concat(aberto?[aberto]:[]).reverse().map(h=>{const venda=h.num&&h.tot!=null;
   const txt=h.aberto?`Consumo de ${dia(h.d)} (comanda aberta), descontado do crédito.`:h.t==='+'?(venda&&h.rec!=null?`Compra nº ${esc(h.num)} de ${fm(h.tot)}. Você pagou ${fm(h.rec)}${h.f?' em '+esc(h.f.toLowerCase()):''} e ${fm(h.v)} ficou de crédito.`:esc(h.desc||'Crédito na adega')):(venda?`Usado na compra nº ${esc(h.num)} (${fm(h.tot)}).`:esc(h.desc||'Crédito usado'));
   return `<div class="it" style="align-items:flex-start"><span><b>${dia(h.d)}</b> · ${txt}<br><span class="sub">saldo: ${fm(h.sd)}</span></span><span class="v" style="color:${h.t==='+'?'var(--ok,#2f8a5c)':'var(--danger)'}">${h.t==='+'?'+':'−'}${fm(h.v)}</span></div>`}).join('')}</div>`}
 function pixHTML(c){const p=c.pix;if(!p||!p.copia)return '';return `<div class="pix"><b>Pagar tudo com Pix · ${fm(devido(c))}</b>
