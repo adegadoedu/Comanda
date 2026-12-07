@@ -147,8 +147,8 @@ function pagarParte(){const c=(S.d&&S.d.dados)||{};const p=c.pix||{};if(!p.base)
  ov.innerHTML=`<div class="sheet" style="text-align:center"><h2>Pagar uma parte</h2><div class="sub">Em aberto: <b>${fm(devido(c))}</b>. Quanto você quer pagar agora?</div>
   <input class="busca" id="ptValor" inputmode="decimal" placeholder="0,00" style="font-size:24px;font-weight:700;text-align:center">
   <button class="btn pri" data-g="1">Gerar Pix</button><div id="ptRes"></div><button class="btn" style="margin-top:8px" data-x="1">Fechar</button></div>`;
- document.body.appendChild(ov);const i=ov.querySelector('#ptValor');setTimeout(()=>i.focus(),50);
- const gerar=()=>{const v=Math.round(parseFloat(String(i.value).replace(/\./g,'').replace(',','.'))*100)/100;if(!(v>0)){toast('Informe o valor.',true);return}if(v>devido(c)+0.001){toast('O valor passa do total em aberto ('+fm(devido(c))+').',true);return}
+ document.body.appendChild(ov);const i=ov.querySelector('#ptValor');i.addEventListener('blur',()=>fmtValor(i));setTimeout(()=>i.focus(),50);
+ const gerar=()=>{const v=lerValor(i.value);if(!(v>0)){toast('Informe o valor.',true);return}if(v>devido(c)+0.001){toast('O valor passa do total em aberto ('+fm(devido(c))+').',true);return}
   txt=pixComValor(p.base,v);if(!txt){toast('Não consegui gerar o Pix. Use a chave Pix.',true);return}S.parte=v;i.blur();
   const r=ov.querySelector('#ptRes');r.innerHTML=`<div class="pix" style="margin-top:12px"><b>Pix de ${fm(v)}</b><div><div class="qr" id="ptQR"><span class="sub">Gerando QR…</span></div></div><button class="btn pri" data-cp="1">Copiar Pix copia e cola</button><button class="btn" style="margin-top:8px" data-a="paguei">✓ Já paguei — avisar o caixa</button></div>`;qrEm(r.querySelector('#ptQR'),txt)};
  i.addEventListener('keydown',e=>{if(e.key==='Enter')gerar()});
@@ -157,7 +157,48 @@ async function desenharPix(){const el=document.getElementById('pixQR');if(!el)re
  try{const q=await carregarQR();const g=q(0,'M');g.addData(txt);g.make();el.innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true});el.dataset.feito=txt}catch(e){el.innerHTML='<span class="sub">Use o Pix copia e cola abaixo.</span>'}}
 async function copiarPix(){const c=S.d&&S.d.dados&&S.d.dados.pix;if(!c)return;S.parte=0;copiarTexto(c.copia,'Pix copia e cola copiado. Cole no app do seu banco.')}
 const WA_ASS=[['conta','Dúvida sobre minha conta'],['encomenda','Quero encomendar ou reservar'],['outro','Outro assunto']];
-function waBtn(c){return c&&c.wa?`<button class="btn wa" data-a="wa">💬 Falar com a Adega no WhatsApp</button>`:''}
+function waBtn(c){return (c&&c.wa&&c.fixo&&prods().length?`<button class="btn pri" data-a="waPed" style="margin-top:16px">🛒 Ver catálogo e pedir pelo WhatsApp</button>`:'')+(c&&c.wa?`<button class="btn wa" data-a="wa">💬 Falar com a Adega no WhatsApp</button>`:'')}
+/* ---------- catálogo: o cliente monta o pedido e manda pelo WhatsApp (a Adega confirma) ---------- */
+const WP={itens:[],cat:'',busca:'',obs:''};
+function wpQtd(id,sab){const x=WP.itens.find(i=>i.id===id&&(i.sab||'')===(sab||''));return x?x.q:0}
+function wpMudar(p,d,sb){const k=sb?sb.n:'';let x=WP.itens.find(i=>i.id===p.id&&(i.sab||'')===k);if(!x&&d>0){x={id:p.id,nome:p.nome+(sb?' · '+sb.n:''),preco:+p.preco+(sb?(+sb.acr||0):0),q:0,sab:k};WP.itens.push(x)}if(!x)return;x.q=Math.max(0,x.q+d);if(!x.q)WP.itens=WP.itens.filter(i=>i!==x);vibra(20)}
+function waPedido(){const c=(S.d&&S.d.dados)||{};if(!c.wa)return;document.querySelectorAll('.ov').forEach(o=>o.remove());const ov=document.createElement('div');ov.className='ov';
+ const cats=[...new Set(prods().map(p=>p.cat).filter(Boolean))];
+ const desenhar=()=>{const q=norm(WP.busca);const ws=q.split(/\s+/).filter(Boolean);
+  const ps=prods().filter(p=>(!WP.cat||p.cat===WP.cat)&&ws.every(w=>norm(p.nome).includes(w))).sort((a,b)=>(a.sem?1:0)-(b.sem?1:0)||(b.de?1:0)-(a.de?1:0)||a.nome.localeCompare(b.nome)).slice(0,80);
+  ov.querySelector('.res').innerHTML=ps.map(p=>{const tot=WP.itens.filter(i=>i.id===p.id).reduce((t,i)=>t+i.q,0);return `<div class="prod" style="${p.sem?'opacity:.5':''}"><span class="n">${esc(p.nome)}${p.de?` <span class="tag" style="background:var(--danger);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px">promo</span>`:''}${p.sem?'<br><small class="sub">esgotado no momento</small>':''}</span>
+   <span class="p">${p.de?`<s class="sub" style="font-weight:400;font-size:12px">${fm(p.de)}</s> `:''}${fm(p.preco)}</span>
+   ${p.sem?'':`<span style="display:flex;align-items:center;gap:6px;margin-left:8px">${tot?`<button class="btn" style="width:34px;height:34px;padding:0;margin:0" data-wm="${esc(p.id)}">−</button><b style="min-width:18px;text-align:center">${tot}</b>`:''}<button class="btn pri" style="width:34px;height:34px;padding:0;margin:0" data-wp="${esc(p.id)}">+</button></span>`}</div>`}).join('')||'<div class="vazio">Nada encontrado.</div>';
+  const n=WP.itens.reduce((t,i)=>t+i.q,0),v=WP.itens.reduce((t,i)=>t+i.q*i.preco,0);
+  ov.querySelector('.rod').innerHTML=n?`<div class="row" style="justify-content:space-between;margin-bottom:8px"><span>${n} ite${n>1?'ns':'m'} · <b>${fm(v)}</b></span><button class="btn" style="width:auto;margin:0;padding:6px 12px" data-wv="1">Ver pedido</button></div><button class="btn wa" data-we="1" style="margin:0">Enviar pedido pelo WhatsApp</button>`:'<div class="sub" style="text-align:center">Toque em + para escolher</div>';
+  ov.querySelectorAll('[data-wc]').forEach(b=>b.classList.toggle('pri',b.dataset.wc===WP.cat))};
+ ov.innerHTML=`<div class="sheet" style="height:88vh;display:flex;flex-direction:column"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Catálogo da Adega</h2><button class="btn" style="width:auto;flex:0 0 auto;margin:0;padding:6px 14px" data-wx="1">Fechar</button></div>
+  <div class="sub" style="margin:4px 0 8px">Monte o pedido e envie pelo WhatsApp. A Adega confirma a disponibilidade e o valor.</div>
+  <input class="busca" placeholder="Procurar produto" autocomplete="off" value="${esc(WP.busca)}" style="margin:0 0 8px">
+  ${cats.length>1?`<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;flex-shrink:0"><button class="btn" style="width:auto;margin:0;padding:6px 12px;white-space:nowrap" data-wc="">Todos</button>${cats.map(k=>`<button class="btn" style="width:auto;margin:0;padding:6px 12px;white-space:nowrap" data-wc="${esc(k)}">${esc(k)}</button>`).join('')}</div>`:''}
+  <div class="res" style="flex:1;overflow:auto"></div><div class="rod" style="border-top:1px solid var(--line);padding-top:10px"></div></div>`;
+ ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-wx]')){ov.remove();return}
+  const cb=e.target.closest('[data-wc]');if(cb){WP.cat=cb.dataset.wc;desenhar();return}
+  const pb=e.target.closest('[data-wp]');if(pb){const p=prods().find(x=>x.id===pb.dataset.wp);if(!p)return;if(p.sab&&p.sab.length){wpSabor(p,desenhar);return}wpMudar(p,1);desenhar();return}
+  const mb=e.target.closest('[data-wm]');if(mb){const x=[...WP.itens].reverse().find(i=>i.id===mb.dataset.wm);if(x){x.q--;if(!x.q)WP.itens=WP.itens.filter(i=>i!==x)}desenhar();return}
+  if(e.target.closest('[data-wv]')){wpRevisar(desenhar);return}
+  if(e.target.closest('[data-we]')){wpRevisar(desenhar);return}});
+ ov.querySelector('input').addEventListener('input',e=>{WP.busca=e.target.value;desenhar()});document.body.appendChild(ov);desenhar()}
+function wpSabor(p,depois){const ov=document.createElement('div');ov.className='ov';ov.style.zIndex=60;ov.innerHTML=`<div class="sheet"><h2>${esc(p.nome)}</h2><div class="sub">Escolha o sabor</div><div class="grid">${p.sab.map((s,i)=>`<button class="sab" style="--c:${esc(s.cor)}" data-i="${i}">${esc(s.n)}${s.acr?`<br><small>+${fm(s.acr)}</small>`:''}</button>`).join('')}</div></div>`;
+ ov.addEventListener('click',e=>{if(e.target===ov){ov.remove();return}const b=e.target.closest('[data-i]');if(!b)return;ov.remove();wpMudar(p,1,p.sab[+b.dataset.i]);depois()});document.body.appendChild(ov)}
+function wpTexto(){const c=(S.d&&S.d.dados)||{};const v=WP.itens.reduce((t,i)=>t+i.q*i.preco,0);
+ return `Oi, Adega do Edu! ${c.titulo?'Aqui é '+c.titulo+'. ':''}Quero fazer um pedido pelo catálogo:\n\n${WP.itens.map(i=>`• ${i.q}× ${i.nome} (${fm(i.preco)}) = ${fm(i.q*i.preco)}`).join('\n')}\n\nTotal pelo catálogo: ${fm(v)}${WP.obs.trim()?`\nObservação: ${WP.obs.trim()}`:''}\n\nPode confirmar?`}
+function wpRevisar(voltar){const c=(S.d&&S.d.dados)||{};const ov=document.createElement('div');ov.className='ov';ov.style.zIndex=60;
+ const v=WP.itens.reduce((t,i)=>t+i.q*i.preco,0);
+ ov.innerHTML=`<div class="sheet"><h2>Seu pedido</h2><div class="pagos">${WP.itens.map(i=>`<div class="it"><span>${i.q}× ${esc(i.nome)}</span><span class="v">${fm(i.q*i.preco)}</span></div>`).join('')}</div>
+  <div class="total" style="margin-top:8px"><span class="sub">Total pelo catálogo</span><b>${fm(v)}</b></div>
+  <label class="sub" style="display:block;margin-top:10px">Observação (opcional)<textarea class="busca" id="wpObs" rows="2" placeholder="Ex.: bem gelada, passo às 19h" style="margin-top:4px;resize:vertical">${esc(WP.obs)}</textarea></label>
+  <div class="sub" style="margin:6px 0 10px">O WhatsApp abre com o pedido escrito. É só tocar em enviar. A Adega confirma a disponibilidade e o valor.</div>
+  <button class="btn wa" data-ws="1" style="margin:0">Abrir o WhatsApp com o pedido</button><button class="btn" data-wb="1" style="margin-top:8px">Voltar e mudar</button><button class="btn" data-wl="1" style="margin-top:8px;border:0;background:none;color:var(--danger)">Limpar pedido</button></div>`;
+ ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-wb]')){WP.obs=($('#wpObs')||{}).value||'';ov.remove();voltar&&voltar();return}
+  if(e.target.closest('[data-wl]')){WP.itens=[];WP.obs='';ov.remove();voltar&&voltar();return}
+  if(e.target.closest('[data-ws]')){WP.obs=($('#wpObs')||{}).value||'';const url=`https://wa.me/${encodeURIComponent(c.wa)}?text=${encodeURIComponent(wpTexto())}`;window.open(url,'_blank','noopener');WP.itens=[];WP.obs='';document.querySelectorAll('.ov').forEach(o=>o.remove());toast('Pedido pronto no WhatsApp: é só enviar.')}});
+ document.body.appendChild(ov)}
 function waMsg(c,ass){const quem=c.titulo?`Aqui é ${c.titulo}`:`Estou na comanda nº ${S.d&&S.d.n||''}`;const txt={conta:'Tenho uma dúvida sobre a minha conta.',encomenda:'Quero encomendar/reservar: ',outro:''}[ass]||'';return `Oi, Adega do Edu! ${quem} (vim pelo link da comanda). ${txt}`.trim()}
 function waAbrir(){const c=(S.d&&S.d.dados)||{};if(!c.wa)return;const ov=document.createElement('div');ov.className='ov';
  ov.innerHTML=`<div class="sheet"><h2>Falar com a Adega</h2><div class="sub">Escolha o assunto. O WhatsApp abre com a mensagem pronta.</div>${WA_ASS.map(([k,l])=>`<a class="btn${k==='conta'?' pri':''}" style="margin-top:8px;text-decoration:none;display:flex;justify-content:center;${k==='conta'?'':'color:inherit'}" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(c.wa)}?text=${encodeURIComponent(waMsg(c,k))}">${esc(l)}</a>`).join('')}<button class="btn" style="margin-top:12px" data-x="1">Fechar</button></div>`;
@@ -182,10 +223,15 @@ function cupomHTML(c,ps){if(c.cup)return `<div class="cupbox cupok"><div class="
  return `<div class="cupbox"><b>🎮 Tem cupom do Adega do Edu Tycoon?</b><div class="sub" style="margin:2px 0 8px">10% de desconto nos produtos sem álcool, até o valor do cupom (máx. R$ 10,00). Um por compra.</div><div class="row"><input class="busca" id="cupIn" placeholder="EDU-0000-0000" autocomplete="off" autocapitalize="characters" style="margin:0;flex:1"><button class="btn pri" data-a="cupom" style="width:auto;margin:0;padding:0 16px">Usar</button></div></div>`}
 async function usarCupom(cod){cod=cupCodigo(cod!=null?cod:($('#cupIn')||{}).value);if(cod.length<4){toast('Digite o código do cupom.',true);return}
  try{const pin=pinGuardado();const r=await rpc('comanda_usar_cupom',pin?{p_chave:CHAVE,p_codigo:cod,p_pin:pin}:{p_chave:CHAVE,p_codigo:cod});if(r&&r.pin){await carregar(true);return}vibra(40);toast('Cupom enviado! O caixa confere no jogo.');await carregar(true)}catch(err){toast(err.message,true)}}
+/* valor em reais: aceita 20,00 · 20.00 · 20,5 · 1.234,56 · R$ 20 (alguns teclados de celular só têm ponto) */
+function lerValor(t){let x=String(t||'').replace(/[^\d.,]/g,'');if(!x)return 0;const uv=Math.max(x.lastIndexOf(','),x.lastIndexOf('.'));
+ if(uv>=0&&x.length-uv-1<=2&&(x[uv]===','||!/^\d{1,3}(\.\d{3})+$/.test(x))){x=x.slice(0,uv).replace(/[.,]/g,'')+'.'+x.slice(uv+1)}else x=x.replace(/[.,]/g,'');const v=parseFloat(x);return isFinite(v)?Math.round(v*100)/100:0}
+function fmtValor(el){const v=lerValor(el.value);if(v>0)el.value=v.toFixed(2).replace('.',',')}
 function devido(c){return c.falta!=null?+c.falta:(+c.tot||0)}
+function emF(f){f=String(f||'');if(!f||/crédito da adega/i.test(f))return '';return f==='Pix'?' no Pix':' em '+esc(f.toLowerCase())}
 function credHTML(cr,titulo,aberto){if(!cr||!(cr.hist||[]).length)return '';const dia=x=>{const m=String(x||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]:''};
  return `<div class="h2">${titulo}</div><div class="pagos">${cr.hist.concat(aberto?[aberto]:[]).reverse().map(h=>{const venda=h.num&&h.tot!=null;
-  const txt=h.aberto?`Consumo de ${dia(h.d)} (comanda aberta), descontado do crédito.`:h.t==='+'?(venda&&h.rec!=null?`Compra nº ${esc(h.num)} de ${fm(h.tot)}. Você pagou ${fm(h.rec)}${h.f?' em '+esc(h.f.toLowerCase()):''} e ${fm(h.v)} ficou de crédito.`:esc(h.desc||'Crédito na adega')):(venda?`Usado na compra nº ${esc(h.num)} (${fm(h.tot)}).`:esc(h.desc||'Crédito usado'));
+  const txt=h.aberto?`Consumo de ${dia(h.d)} (comanda aberta), descontado do crédito.`:h.t==='+'?(venda&&h.rec!=null?`Compra nº ${esc(h.num)} de ${fm(h.tot)}. Você pagou ${fm(h.rec)}${emF(h.f)} e ${fm(h.v)} ficou de crédito.`:esc(h.desc||'Crédito na adega')):(venda?(h.pg!=null?`Compra nº ${esc(h.num)} de ${fm(h.tot)}. Você usou ${fm(h.v)} de crédito${h.pg>0.004?` e pagou ${fm(h.pg)}${emF(h.f)}`:''}.`:`Usado na compra nº ${esc(h.num)} (${fm(h.tot)}).`):esc(h.desc||'Crédito usado'));
   return `<div class="it" style="align-items:flex-start"><span><b>${dia(h.d)}</b> · ${txt}<br><span class="sub">saldo: ${fm(h.sd)}</span></span><span class="v" style="color:${h.t==='+'?'var(--ok,#2f8a5c)':'var(--danger)'}">${h.t==='+'?'+':'−'}${fm(h.v)}</span></div>`}).join('')}</div>`}
 function pixHTML(c){const p=c.pix;if(!p||!p.copia)return '';return `<div class="pix"><b>Pagar tudo com Pix · ${fm(devido(c))}</b>
  <div><div class="qr" id="pixQR" data-c="${esc(p.copia)}"><span class="sub" style="line-height:1.4">Gerando QR…</span></div></div>
@@ -198,9 +244,9 @@ function jaPaguei(){document.querySelectorAll('.ov').forEach(o=>o.remove());cons
  ov.innerHTML=`<div class="sheet"><h2>Avisar o pagamento</h2><div class="sub">Quanto você pagou por Pix? O caixa confere no extrato e dá baixa na comanda.</div>
   <input class="busca" id="jpValor" inputmode="decimal" value="${(+(S.parte||devido(c))||0).toFixed(2).replace('.',',')}" style="font-size:22px;font-weight:700">
   <div class="row"><button class="btn" data-x="1">Cancelar</button><button class="btn pri" data-ok="1">Avisar o caixa</button></div></div>`;
- document.body.appendChild(ov);const i=ov.querySelector('#jpValor');setTimeout(()=>{i.focus();i.select()},50);
+ document.body.appendChild(ov);const i=ov.querySelector('#jpValor');i.addEventListener('blur',()=>fmtValor(i));setTimeout(()=>{i.focus();i.select()},50);
  ov.addEventListener('click',async e=>{if(e.target===ov||e.target.closest('[data-x]')){ov.remove();return}if(!e.target.closest('[data-ok]'))return;
-  const v=Math.round(parseFloat(String(i.value).replace(/\./g,'').replace(',','.'))*100)/100;if(!(v>0)){toast('Informe o valor que você pagou.',true);return}
+  const v=lerValor(i.value);if(!(v>0)){toast('Informe o valor que você pagou.',true);return}const dv=devido(c);if(dv>0&&v>dv+0.009){toast('O valor ('+fm(v)+') passa do total em aberto ('+fm(dv)+'). Confira os centavos: use vírgula, ex.: 20,00.',true);return}
   ov.remove();try{const pin=pinGuardado();const r=await rpc('comanda_avisar_pago',pin?{p_chave:CHAVE,p_valor:v,p_pin:pin}:{p_chave:CHAVE,p_valor:v});if(r&&r.pin){await carregar(true);return}vibra([40,60,40]);toast('Aviso enviado! O caixa vai conferir o Pix.');await carregar(true)}catch(err){toast(err.message,true)}})}
 /* ---------- câmera ---------- */
 let SC=null;
@@ -248,7 +294,7 @@ function render(){const app=$('#app');const d=S.d;
   <button class="btn pri" style="margin-top:10px" data-a="enviar" ${S.enviando?'disabled':''}>${S.enviando?'Enviando…':`Enviar pedido · ${nf(pq)} ${pq>1?'itens':'item'} · ${fm(pt)}`}</button></div></div>`:''}`}
 const _render=render;render=function(){const ci=$('#cupIn');const cv=ci?ci.value:'';const cf=ci&&document.activeElement===ci;_render();desenharPix();const n=$('#cupIn');if(n&&cv){n.value=cv}if(n&&cf)n.focus()};
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='cupIn'&&e.key==='Enter'){e.preventDefault();usarCupom()}});
-document.addEventListener('click',e=>{const t=e.target;const a=t.closest('[data-a]');if(a){const v=a.dataset.a;if(v==='cam')abrirCamera();else if(v==='lista')listaProdutos();else if(v==='enviar')enviar();else if(v==='pix')copiarPix();else if(v==='paguei')jaPaguei();else if(v==='parte')pagarParte();else if(v==='wa')waAbrir();else if(v==='pinOk')pinEntrar();else if(v==='cupom')usarCupom();else if(v==='cupomUsar')usarCupom(a.dataset.c);return}
+document.addEventListener('click',e=>{const t=e.target;const a=t.closest('[data-a]');if(a){const v=a.dataset.a;if(v==='cam')abrirCamera();else if(v==='lista')listaProdutos();else if(v==='waPed')waPedido();else if(v==='enviar')enviar();else if(v==='pix')copiarPix();else if(v==='paguei')jaPaguei();else if(v==='parte')pagarParte();else if(v==='wa')waAbrir();else if(v==='pinOk')pinEntrar();else if(v==='cupom')usarCupom();else if(v==='cupomUsar')usarCupom(a.dataset.c);return}
  const m=t.closest('[data-m]');if(m){const i=S.pend[+m.dataset.m];if(i){i.q--;if(i.q<=0)S.pend.splice(+m.dataset.m,1);render()}return}
  const pl=t.closest('[data-pl]');if(pl){const i=S.pend[+pl.dataset.pl];if(i){i.q++;render()}}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S.pin)carregar(true)});
