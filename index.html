@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14281d">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Adega do Edu">
 <meta name="robots" content="noindex">
 <title>Minha comanda · Adega do Edu</title>
 <link rel="icon" href="icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Rye&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#0f1a14;--surface:#17261d;--surface2:#1f3227;--ink:#eef3ee;--muted:#9fb3a6;--line:#2c4436;--pri:#2f8a5c;--pri-ink:#fff;--accent:#e0b24a;--danger:#ff6b6b;--ok:#4cd18a;color-scheme:dark}
 @media (prefers-color-scheme: light){:root{--bg:#f2f5f2;--surface:#fff;--surface2:#eaf0eb;--ink:#14231a;--muted:#5d6f63;--line:#d6e0d8;--pri:#1f6e47;--pri-ink:#fff;--accent:#a8761a;--danger:#c62828;--ok:#1e8a4f;color-scheme:light}}
@@ -44,6 +47,9 @@ main{padding:12px 16px calc(120px + env(safe-area-inset-bottom));max-width:560px
 .vit-quero{display:inline-block;margin-top:8px;background:#1e8f4e;color:#fff!important;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px;text-decoration:none}
 .fita{position:sticky;top:0;z-index:20;background:#c62828;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 16px;font-size:14px;cursor:pointer}
 .fita span{background:#ffd54a;color:#5a2b00;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.inst{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:16px}
+.inst img{width:46px;height:46px;border-radius:12px;flex:0 0 auto}.inst b{display:block}.inst .acoes{display:flex;gap:8px;margin-top:8px}
+.inst button{border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px}.inst .sim{background:var(--pri);color:#fff}.inst .nao{background:var(--surface2);color:var(--ink)}
 .h2{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:20px 0 6px}
 .itens{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 14px}
 .it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -108,7 +114,9 @@ const fm=v=>'R$ '+(+v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\
 const nf=v=>String(Math.round((+v||0)*100)/100).replace('.',',');
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 const limpaCod=c=>String(c||'').replace(/[^0-9A-Za-z]/g,'');
-const CHAVE=(new URLSearchParams(location.search).get('k')||'').trim();
+/* o app instalado abre sem o ?k= no endereço: usa o link guardado na primeira vez */
+const APP_K='adega_app_k';const NO_APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const CHAVE=((new URLSearchParams(location.search).get('k')||'').trim())||((NO_APP||new URLSearchParams(location.search).get('app'))?(()=>{try{return localStorage.getItem(APP_K)||''}catch(e){return ''}})():'');
 const MSG={cartao_invalido:'Este QR code não é de um cartão válido da Adega.',comanda_fechada:'Este cartão não está com uma comanda aberta. Fale com o caixa.',pedido_invalido:'Pedido inválido. Confira as quantidades.',muitos_pedidos:'Você já tem pedidos esperando o caixa. Aguarde a confirmação.',somente_ver:'Por este link dá só para acompanhar. Para pedir, fale no balcão.',valor_invalido:'Informe o valor que você pagou.',cupom_no_caixa:'O cupom do jogo é conferido no caixa. Mostre o código ao atendente.',cupom_ja_tem:'Esta comanda já tem um cupom. É um cupom por compra.',cupom_codigo:'Confira o código do cupom.',cupom_esperando:'Já tem um cupom sendo conferido. Aguarde.',cupom_tentativas:'Muitas tentativas de cupom. Tente mais tarde ou fale com o caixa.'};
 const S={d:null,pend:[],enviando:false,erro:'',busca:'',lista:false,pin:null};
 const PK='adega-pin:'+CHAVE;
@@ -119,7 +127,7 @@ function vibra(ms){try{navigator.vibrate&&navigator.vibrate(ms||50)}catch(e){}}
 async function rpc(nome,corpo){const h={'Content-Type':'application/json','apikey':SUPABASE_CHAVE};if(!SUPABASE_CHAVE.startsWith('sb_'))h.Authorization='Bearer '+SUPABASE_CHAVE;
  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+nome,{method:'POST',headers:h,body:JSON.stringify(corpo),cache:'no-store'});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
  if(!r.ok){const m=(d&&d.message)||'';const k=Object.keys(MSG).find(x=>m.indexOf(x)>=0);throw new Error(k?MSG[k]:'Não foi possível falar com a Adega agora. Confira a internet.')}return d}
-async function carregar(silencioso,pinNovo){if(!CHAVE){S.erro='Abra esta página pelo QR code do seu cartão de comanda.';render();return}
+async function carregar(silencioso,pinNovo){if(!CHAVE){S.erro='Abra esta página pelo QR code do seu cartão de comanda ou pelo link que a Adega mandou no WhatsApp.';render();return}
  const pin=pinNovo||pinGuardado();
  try{const d=await rpc('comanda_ver',pin?{p_chave:CHAVE,p_pin:pin}:{p_chave:CHAVE});S.erro='';
   if(d&&d.pin){if(pin)pinGuardar('');S.d=null;S.pin=d;if(pinNovo||!pin||d.pin==='bloqueado')S.pin.tentou=!!pinNovo;else S.pin={pin:'necessario',mudou:1}}
@@ -169,6 +177,17 @@ async function desenharPix(){const el=document.getElementById('pixQR');if(!el)re
  try{const q=await carregarQR();const g=q(0,'M');g.addData(txt);g.make();el.innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true});el.dataset.feito=txt}catch(e){el.innerHTML='<span class="sub">Use o Pix copia e cola abaixo.</span>'}}
 async function copiarPix(){const c=S.d&&S.d.dados&&S.d.dados.pix;if(!c)return;S.parte=0;copiarTexto(c.copia,'Pix copia e cola copiado. Cole no app do seu banco.')}
 const WA_ASS=[['conta','Dúvida sobre minha conta'],['encomenda','Quero encomendar ou reservar'],['outro','Outro assunto']];
+/* ---------- app da Adega (opcional): instalar na tela inicial ---------- */
+const INST={ev:null,fechado:(()=>{try{return +localStorage.getItem('adega_app_nao')||0}catch(e){return 0}})()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST.ev=e;if(S.d&&!document.querySelector('.ov'))render()});
+addEventListener('appinstalled',()=>{INST.ev=null;try{localStorage.setItem('adega_app_nao',String(Date.now()+3650*864e5))}catch(e){}toast('App da Adega instalado! Procure o ícone na tela inicial.');render()});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+function appGuardarChave(c){if(!CHAVE||!c||!(c.fixo||(S.d&&S.d.n>=100000)))return;try{localStorage.setItem(APP_K,CHAVE)}catch(e){}}
+function instHTML(c){if(NO_APP||!c||!c.fixo||Date.now()<INST.fechado)return '';const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+ if(!INST.ev&&!ios)return '';
+ return `<div class="inst"><img src="icone-192.png" alt=""><div style="flex:1"><b>📲 App da Adega do Edu</b><span class="sub">${ios?'No iPhone: toque em <b>Compartilhar</b> <span style="font-size:15px">⎋</span> e depois em <b>Adicionar à Tela de Início</b>.':'Coloque a Adega na tela inicial: abre direto na sua comanda, com ofertas e Pix.'} É opcional: este link continua funcionando.</span>
+  <div class="acoes">${ios?'':'<button class="sim" data-a="instalar">Instalar</button>'}<button class="nao" data-a="instNao">Agora não</button></div></div></div>`}
+async function instalar(){if(!INST.ev)return;INST.ev.prompt();try{await INST.ev.userChoice}catch(e){}INST.ev=null;render()}
 function waBtn(c){return (c&&c.wa&&c.fixo&&prods().length?`<button class="btn pri" data-a="waPed" style="margin-top:16px">🛒 Ver catálogo e pedir pelo WhatsApp</button>`:'')+(c&&c.wa?`<button class="btn wa" data-a="wa">💬 Falar com a Adega no WhatsApp</button>`:'')}
 /* ---------- catálogo: o cliente monta o pedido e manda pelo WhatsApp (a Adega confirma) ---------- */
 const WP={itens:[],cat:'',busca:'',obs:''};
@@ -291,8 +310,8 @@ function render(){const app=$('#app');const d=S.d;
  if(!d){app.innerHTML=`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>Minha comanda</h1></div></div><main><div class="vazio">${esc(S.erro||'Carregando…')}</div></main>`;return}
  const n=String(d.n).padStart(2,'0');const pessoal=d.n>=100000;
  if(!d.aberta){app.innerHTML=pessoal?`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>Comanda encerrada</h1></div></div><main><div class="vazio">Esta comanda foi quitada ou encerrada.<br>Obrigado pela preferência!</div></main>`:`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span><span class="x">· CARTÃO ${n}</span></div><h1>Cartão livre</h1></div></div><main><div class="vazio">Este cartão não está com uma comanda aberta.<br>Peça ao caixa para abrir a sua.</div></main>`;return}
- const c=d.dados||{};const ver=c.ver==1;
- if(c.vazio){app.innerHTML=`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>${esc(c.titulo||'Minha comanda')}</h1></div></div><main>${encHTML(c)}${c.cred&&c.cred.sd>0.004?`<div class="total"><span class="sub">Seu crédito na Adega</span><b style="color:var(--ok,#2f8a5c)">${fm(c.cred.sd)}</b></div><div class="sub" style="margin-top:6px">Nada em aberto agora. Na próxima compra, esse valor é abatido.</div>`:(c.enc&&c.enc.length?`<div class="sub" style="margin-top:10px">Nenhuma comanda aberta agora.</div>`:`<div class="vazio" style="font-size:18px">Você não tem nada em aberto na Adega 🍻<br><span class="sub">Quando tiver uma comanda aberta, ela aparece aqui.</span></div>`)}${credHTML(c.cred,'Histórico do seu crédito')}${waBtn(c)}${promosHTML(c)}${jogoHTML(c)}${S.erro?`<div class="vazio err">${esc(S.erro)}</div>`:''}</main>`;return}
+ const c=d.dados||{};const ver=c.ver==1;appGuardarChave(c);
+ if(c.vazio){app.innerHTML=`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>${esc(c.titulo||'Minha comanda')}</h1></div></div><main>${encHTML(c)}${c.cred&&c.cred.sd>0.004?`<div class="total"><span class="sub">Seu crédito na Adega</span><b style="color:var(--ok,#2f8a5c)">${fm(c.cred.sd)}</b></div><div class="sub" style="margin-top:6px">Nada em aberto agora. Na próxima compra, esse valor é abatido.</div>`:(c.enc&&c.enc.length?`<div class="sub" style="margin-top:10px">Nenhuma comanda aberta agora.</div>`:`<div class="vazio" style="font-size:18px">Você não tem nada em aberto na Adega 🍻<br><span class="sub">Quando tiver uma comanda aberta, ela aparece aqui.</span></div>`)}${credHTML(c.cred,'Histórico do seu crédito')}${waBtn(c)}${instHTML(c)}${promosHTML(c)}${jogoHTML(c)}${S.erro?`<div class="vazio err">${esc(S.erro)}</div>`:''}</main>`;return}
  const pagos=c.pagos||[];const jaPago=pagos.reduce((t,p)=>t+(+p.v||0),0);const dia=x=>{const m=String(x||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:''};
  const grupos=[];for(const i of (c.itens||[])){const g=grupos.find(x=>x.d===(i.d||''));if(g)g.its.push(i);else grupos.push({d:i.d||'',its:[i]})}grupos.sort((a,b)=>a.d<b.d?1:-1);const ps=d.pedidos||[];const pt=S.pend.reduce((t,i)=>t+i.q*i.preco,0);const pq=S.pend.reduce((t,i)=>t+i.q,0);
  app.innerHTML=`${fitaHTML(c)}<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span>${pessoal?'':`<span class="x">· CARTÃO ${n}</span>`}</div><h1>${pessoal&&c.titulo?esc(c.titulo):'Minha comanda'}</h1></div></div><main>
@@ -310,12 +329,12 @@ function render(){const app=$('#app');const d=S.d;
   ${(c.itens||[]).length?(grupos.length>1||ver?grupos.map(g=>`<div class="sub" style="margin:12px 0 4px;font-weight:700">${g.d?dia(g.d):'Sem data'} · ${fm(g.its.reduce((t,i)=>t+i.q*i.v,0))}</div><div class="itens">${g.its.map(i=>`<div class="it" style="align-items:flex-start"><span>${esc(i.nome)}<br><span class="sub">${nf(i.q)} × ${fm(i.v)}</span></span><span class="v">${fm(i.q*i.v)}</span></div>`).join('')}</div>`).join(''):`<div class="itens">${c.itens.map(i=>`<div class="it" style="align-items:flex-start"><span>${esc(i.nome)}<br><span class="sub">${nf(i.q)} × ${fm(i.v)}</span></span><span class="v">${fm(i.q*i.v)}</span></div>`).join('')}</div>`):'<div class="vazio">Nada lançado ainda.</div>'}
   ${ver?'':pixHTML(c)}
   ${credHTML(c.cred,'Histórico do seu crédito',+c.usoCred>0?{aberto:1,d:(c.itens||[]).map(i=>i.d).filter(Boolean).sort().pop()||c.desde,t:'-',v:+c.usoCred,sd:Math.round((c.cred.sd-c.usoCred)*100)/100}:null)}
-  <div class="sub" style="margin-top:14px;text-align:center">Atualizado automaticamente.${c.pix&&c.pix.copia?'':' Pagamento no caixa.'}</div>${encHTML(c)}${jogoHTML(c)}${waBtn(c)}${promosHTML(c)}</main>
+  <div class="sub" style="margin-top:14px;text-align:center">Atualizado automaticamente.${c.pix&&c.pix.copia?'':' Pagamento no caixa.'}</div>${encHTML(c)}${jogoHTML(c)}${waBtn(c)}${promosHTML(c)}${instHTML(c)}</main>
   ${S.pend.length?`<div class="barra"><div class="in">${S.pend.map((i,ix)=>`<div class="pl"><span class="n">${esc(i.nome)}<br><small class="sub">${fm(i.preco)}</small></span><span class="q"><button data-m="${ix}">−</button><b>${nf(i.q)}</b><button data-pl="${ix}">+</button></span></div>`).join('')}
   <button class="btn pri" style="margin-top:10px" data-a="enviar" ${S.enviando?'disabled':''}>${S.enviando?'Enviando…':`Enviar pedido · ${nf(pq)} ${pq>1?'itens':'item'} · ${fm(pt)}`}</button></div></div>`:''}`}
 const _render=render;render=function(){const ci=$('#cupIn');const cv=ci?ci.value:'';const cf=ci&&document.activeElement===ci;_render();desenharPix();const n=$('#cupIn');if(n&&cv){n.value=cv}if(n&&cf)n.focus()};
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='cupIn'&&e.key==='Enter'){e.preventDefault();usarCupom()}});
-document.addEventListener('click',e=>{const t=e.target;const a=t.closest('[data-a]');if(a){const v=a.dataset.a;if(v==='cam')abrirCamera();else if(v==='lista')listaProdutos();else if(v==='waPed')waPedido();else if(v==='verOfertas'){const o=document.getElementById('ofertas');if(o){const y=o.getBoundingClientRect().top+scrollY-50;scrollTo({top:y,behavior:'smooth'})}}else if(v==='enviar')enviar();else if(v==='pix')copiarPix();else if(v==='paguei')jaPaguei();else if(v==='parte')pagarParte();else if(v==='wa')waAbrir();else if(v==='pinOk')pinEntrar();else if(v==='cupom')usarCupom();else if(v==='cupomUsar')usarCupom(a.dataset.c);return}
+document.addEventListener('click',e=>{const t=e.target;const a=t.closest('[data-a]');if(a){const v=a.dataset.a;if(v==='cam')abrirCamera();else if(v==='lista')listaProdutos();else if(v==='waPed')waPedido();else if(v==='instalar')instalar();else if(v==='instNao'){INST.fechado=Date.now()+30*864e5;try{localStorage.setItem('adega_app_nao',String(INST.fechado))}catch(e){}render()}else if(v==='verOfertas'){const o=document.getElementById('ofertas');if(o){const y=o.getBoundingClientRect().top+scrollY-50;scrollTo({top:y,behavior:'smooth'})}}else if(v==='enviar')enviar();else if(v==='pix')copiarPix();else if(v==='paguei')jaPaguei();else if(v==='parte')pagarParte();else if(v==='wa')waAbrir();else if(v==='pinOk')pinEntrar();else if(v==='cupom')usarCupom();else if(v==='cupomUsar')usarCupom(a.dataset.c);return}
  const m=t.closest('[data-m]');if(m){const i=S.pend[+m.dataset.m];if(i){i.q--;if(i.q<=0)S.pend.splice(+m.dataset.m,1);render()}return}
  const pl=t.closest('[data-pl]');if(pl){const i=S.pend[+pl.dataset.pl];if(i){i.q++;render()}}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S.pin)carregar(true)});
