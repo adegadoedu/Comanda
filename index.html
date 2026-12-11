@@ -196,7 +196,8 @@ function instHTML(c){if(NO_APP||!c||!c.fixo||Date.now()<INST.fechado)return '';c
  return `<div class="inst"><img src="icone-192.png" alt=""><div style="flex:1"><b>📲 App da Adega do Edu</b><span class="sub">${ios?'No iPhone: toque em <b>Compartilhar</b> <span style="font-size:15px">⎋</span> e depois em <b>Adicionar à Tela de Início</b>.':'Coloque a Adega na tela inicial: abre direto na sua comanda, com ofertas e Pix.'} É opcional: este link continua funcionando.</span>
   <div class="acoes">${ios?'':'<button class="sim" data-a="instalar">Instalar</button>'}<button class="nao" data-a="instNao">Agora não</button></div></div></div>`}
 async function instalar(){if(!INST.ev)return;INST.ev.prompt();try{await INST.ev.userChoice}catch(e){}INST.ev=null;render()}
-function waBtn(c){return (c&&c.wa&&c.fixo&&prods().length?`<button class="btn pri" data-a="waPed" style="margin-top:16px">🛒 Ver catálogo e pedir pelo WhatsApp</button>`:'')+(c&&c.wa?`<button class="btn wa" data-a="wa">💬 Falar com a Adega no WhatsApp</button>`:'')}
+/* catálogo pelo WhatsApp retirado do link da comanda em 11/12 (fica só o contato) */
+function waBtn(c){return c&&c.wa?`<button class="btn wa" data-a="wa" style="margin-top:16px">💬 Falar com a Adega no WhatsApp</button>`:''}
 /* ---------- catálogo: o cliente monta o pedido e manda pelo WhatsApp (a Adega confirma) ---------- */
 const WP={itens:[],cat:'',busca:'',obs:''};
 function wpQtd(id,sab){const x=WP.itens.find(i=>i.id===id&&(i.sab||'')===(sab||''));return x?x.q:0}
