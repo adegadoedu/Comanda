@@ -47,6 +47,24 @@ main{padding:12px 16px calc(120px + env(safe-area-inset-bottom));max-width:560px
 .vit-quero{display:inline-block;margin-top:8px;background:#1e8f4e;color:#fff!important;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px;text-decoration:none}
 .fita{position:sticky;top:0;z-index:20;background:#c62828;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 16px;font-size:14px;cursor:pointer}
 .fita span{background:#ffd54a;color:#5a2b00;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.prent{display:flex;gap:12px;align-items:center;width:100%;margin-top:14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1f6e47,#2f8a5c);color:#fff;text-align:left}
+.prbt{background:#fff;color:#1f6e47;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.prr{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px}
+.prh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prst{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;white-space:nowrap}.prst.ok{background:#e6f6ec;color:#1e8a4f}.prst.am{background:#fff3cd;color:#7a5600}.prst.no{background:var(--surface2);color:var(--muted)}
+.prcod{margin-top:8px;font-weight:800;letter-spacing:.1em}
+.prtabs{display:flex;gap:8px;padding:12px 16px 2px;overflow-x:auto}.prtabs button{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:14px}.prtabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.prc{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}
+.prft{width:56px;height:56px;border-radius:12px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:30px;flex:0 0 auto;overflow:hidden}.prft img{width:100%;height:100%;object-fit:cover}
+.prpr{margin-top:3px}.prpr s{color:var(--muted);font-size:12px}.prpr b{color:var(--pri)}.prpo{font-size:11px;font-weight:800;background:#fff3cd;color:#7a5600;border-radius:999px;padding:2px 7px}
+.pradd{width:40px;height:40px;border-radius:12px;background:var(--pri);color:#fff;font-size:22px;font-weight:800;flex:0 0 auto}
+.prc .q,.prl .q{display:flex;align-items:center;gap:8px}.prc .q button,.prl .q button{width:32px;height:32px;border-radius:9px;background:var(--surface2);font-weight:800;font-size:18px}
+.card2{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px}
+.prl{display:flex;gap:10px;align-items:center;padding:8px 0}
+.prop{display:flex;gap:8px;margin-top:8px}.prop button{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 6px;font-weight:700;font-size:14px;background:var(--surface)}.prop button.on{border:2px solid var(--pri);color:var(--pri)}
+.pridade{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}.pridade input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--pri)}
+.prgo{display:flex;justify-content:space-between;width:100%}
+.prvolta{color:#f3ead7;font-size:34px;line-height:1;padding:0 4px 4px 0}
 .inst{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:16px}
 .inst img{width:46px;height:46px;border-radius:12px;flex:0 0 auto}.inst b{display:block}.inst .acoes{display:flex;gap:8px;margin-top:8px}
 .inst button{border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px}.inst .sim{background:var(--pri);color:#fff}.inst .nao{background:var(--surface2);color:var(--ink)}
@@ -105,6 +123,11 @@ main{padding:12px 16px calc(120px + env(safe-area-inset-bottom));max-width:560px
 .pagos{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 14px;margin-top:8px}
 .err{color:var(--danger);font-weight:600}
 .scan .baixo{background:#111;color:#fff;padding:12px 16px calc(14px + env(safe-area-inset-bottom));min-height:56px;text-align:center;font-weight:700}
+.cad label{display:block;font-weight:700;font-size:15px;margin:0 0 14px}.cad input:not([type=checkbox]){display:block;width:100%;height:52px;margin-top:6px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);padding:0 14px;font-size:17px;font-weight:500;letter-spacing:0;text-align:left;text-transform:none;font-family:inherit}
+.cad .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.4}.cad .ck input{width:22px;height:22px;flex:0 0 auto;margin-top:1px}
+.cad-err{background:#fdecea;color:#a3261b;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-weight:600;font-size:14px}
+.cad-ok{text-align:center;max-width:380px;margin:24px auto 0}.cad-ok .tt{font-size:20px;display:block;margin-bottom:6px;font-weight:800}.cad-ok a.btn{text-decoration:none}.cad-ok p{margin:0 0 16px;line-height:1.45}.cad-ic{width:64px;height:64px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin:0 auto 12px}
+.cad-esp{display:inline-flex;gap:8px;align-items:center;font-weight:700;padding:10px 16px;border-radius:999px;background:var(--surface2)}.cad-esp .pt{width:10px;height:10px;border-radius:50%;background:var(--pri);animation:cadp 1.2s infinite}@keyframes cadp{50%{opacity:.25}}
 </style>
 </head>
 <body>
@@ -125,7 +148,7 @@ const limpaCod=c=>String(c||'').replace(/[^0-9A-Za-z]/g,'');
 /* o app instalado abre sem o ?k= no endereço: usa o link guardado na primeira vez */
 const APP_K='adega_app_k';const NO_APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const CHAVE=((new URLSearchParams(location.search).get('k')||'').trim())||((NO_APP||new URLSearchParams(location.search).get('app'))?(()=>{try{return localStorage.getItem(APP_K)||''}catch(e){return ''}})():'');
-const MSG={avaliacao_fechada:'Não dá mais para avaliar esta comanda. Obrigado!',avaliacao_nota:'Toque nas estrelas para dar a sua nota.',cartao_invalido:'Este QR code não é de um cartão válido da Adega.',comanda_fechada:'Este cartão não está com uma comanda aberta. Fale com o caixa.',pedido_invalido:'Pedido inválido. Confira as quantidades.',muitos_pedidos:'Você já tem pedidos esperando o caixa. Aguarde a confirmação.',somente_ver:'Por este link dá só para acompanhar. Para pedir, fale no balcão.',valor_invalido:'Informe o valor que você pagou.',cupom_no_caixa:'O cupom do jogo é conferido no caixa. Mostre o código ao atendente.',cupom_ja_tem:'Esta comanda já tem um cupom. É um cupom por compra.',cupom_codigo:'Confira o código do cupom.',cupom_esperando:'Já tem um cupom sendo conferido. Aguarde.',cupom_tentativas:'Muitas tentativas de cupom. Tente mais tarde ou fale com o caixa.'};
+const MSG={cadastro_aceite:'Para continuar, marque a autorização.',cadastro_nome:'Escreva o nome completo (nome e sobrenome).',cadastro_tel:'Confira o celular com DDD.',cadastro_nasc:'Confira a data de nascimento.',cadastro_menor:'O cadastro é só para maiores de 18 anos.',cadastro_esperando:'Já existe um cadastro com este celular esperando o caixa. Fale com a gente no balcão.',cadastro_muitos:'Muitos cadastros agora. Tente de novo em alguns minutos.',cadastro_invalido:'Cadastro não encontrado. Faça um novo.',reserva_so_cliente:'O Peça e retire funciona no seu link pessoal da Adega.',reserva_desligada:'O Peça e retire está desligado agora. Fale com a Adega.',reserva_pix:'Nesta reserva o pagamento precisa ser no Pix antes.',muitas_reservas:'Você já tem reservas esperando a Adega. Aguarde a confirmação.',avaliacao_fechada:'Não dá mais para avaliar esta comanda. Obrigado!',avaliacao_nota:'Toque nas estrelas para dar a sua nota.',cartao_invalido:'Este QR code não é de um cartão válido da Adega.',comanda_fechada:'Este cartão não está com uma comanda aberta. Fale com o caixa.',pedido_invalido:'Pedido inválido. Confira as quantidades.',muitos_pedidos:'Você já tem pedidos esperando o caixa. Aguarde a confirmação.',somente_ver:'Por este link dá só para acompanhar. Para pedir, fale no balcão.',valor_invalido:'Informe o valor que você pagou.',cupom_no_caixa:'O cupom do jogo é conferido no caixa. Mostre o código ao atendente.',cupom_ja_tem:'Esta comanda já tem um cupom. É um cupom por compra.',cupom_codigo:'Confira o código do cupom.',cupom_esperando:'Já tem um cupom sendo conferido. Aguarde.',cupom_tentativas:'Muitas tentativas de cupom. Tente mais tarde ou fale com o caixa.'};
 const S={d:null,pend:[],enviando:false,erro:'',busca:'',lista:false,pin:null};
 const PK='adega-pin:'+CHAVE;
 function pinGuardado(){try{return localStorage.getItem(PK)||''}catch(e){return ''}}
@@ -135,7 +158,7 @@ function vibra(ms){try{navigator.vibrate&&navigator.vibrate(ms||50)}catch(e){}}
 async function rpc(nome,corpo){const h={'Content-Type':'application/json','apikey':SUPABASE_CHAVE};if(!SUPABASE_CHAVE.startsWith('sb_'))h.Authorization='Bearer '+SUPABASE_CHAVE;
  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+nome,{method:'POST',headers:h,body:JSON.stringify(corpo),cache:'no-store'});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
  if(!r.ok){const m=(d&&d.message)||'';const k=Object.keys(MSG).find(x=>m.indexOf(x)>=0);throw new Error(k?MSG[k]:'Não foi possível falar com a Adega agora. Confira a internet.')}return d}
-async function carregar(silencioso,pinNovo){if(!CHAVE){S.erro='Abra esta página pelo QR code do seu cartão de comanda ou pelo link que a Adega mandou no WhatsApp.';render();return}
+async function carregar(silencioso,pinNovo){if(CAD_MODO){cadStatus();return}if(!CHAVE){S.erro='Abra esta página pelo QR code do seu cartão de comanda ou pelo link que a Adega mandou no WhatsApp.';render();return}
  const pin=pinNovo||pinGuardado();
  try{const d=await rpc('comanda_ver',pin?{p_chave:CHAVE,p_pin:pin}:{p_chave:CHAVE});S.erro='';
   if(d&&d.pin){if(pin)pinGuardar('');S.d=null;S.pin=d;if(pinNovo||!pin||d.pin==='bloqueado')S.pin.tentou=!!pinNovo;else S.pin={pin:'necessario',mudou:1}}
@@ -198,11 +221,11 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST.ev=e;if(INST.
 addEventListener('appinstalled',()=>{INST.ev=null;instMarcar(true);toast('App da Adega instalado! Procure o ícone na tela inicial.');render()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 function appGuardarChave(c){if(!CHAVE||!c||!(c.fixo||(S.d&&S.d.n>=100000)))return;try{localStorage.setItem(APP_K,CHAVE)}catch(e){}}
-function instHTML(c){if(NO_APP||INST.inst||!c||!(c.fixo||(S.d&&S.d.n>=100000))||Date.now()<INST.fechado)return '';
+function instHTML(c){if(NO_APP||(typeof APP!=='undefined'&&APP)||INST.inst||!c||!(c.fixo||(S.d&&S.d.n>=100000))||Date.now()<INST.fechado)return '';
  const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua),samsung=/SamsungBrowser/i.test(ua),android=/android/i.test(ua);
  const passos=ios?(/crios|fxios/i.test(ua)?'Abra este link no <b>Safari</b>, toque em <b>Compartilhar</b> ⎋ e depois em <b>Adicionar à Tela de Início</b>.':'Toque em <b>Compartilhar</b> ⎋ (embaixo da tela) e depois em <b>Adicionar à Tela de Início</b>.')
   :samsung?'Toque no menu <b>☰</b> e depois em <b>Adicionar página a › Tela inicial</b>.':android?'Toque no menu <b>⋮</b> do navegador e depois em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).':'No Chrome ou no Edge, clique no ícone de instalar <b>⊕</b> na barra de endereço, ou no menu <b>⋮</b> › <b>Instalar</b>.';
- return `<div class="inst"><img src="icone-192.png" alt=""><div style="flex:1"><b>📲 App da Adega do Edu</b><span class="sub">Coloque a Adega na tela inicial: abre direto na sua comanda, com ofertas e Pix. É opcional: este link continua funcionando.</span>
+ return `<div class="inst"><img src="icone-192.png" alt=""><div style="flex:1"><b>📲 App da Adega do Edu</b><span class="sub">Coloque a Adega na tela inicial: abre direto na sua comanda, com ofertas e Pix.${c.rv?' <b>No app você também faz pedidos para retirar no balcão.</b>':''} É opcional: este link continua funcionando.</span>
   ${INST.ajuda||ios?`<span class="sub" style="display:block;margin-top:6px;color:var(--ink)">${passos}</span>`:''}
   <div class="acoes">${INST.ev?'<button class="sim" data-a="instalar">Instalar</button>':ios?'':`<button class="sim" data-a="instAjuda">${INST.ajuda?'Entendi':'Como instalar'}</button>`}${ios||INST.ajuda?'<button class="nao" data-a="instJa">Já instalei</button>':''}<button class="nao" data-a="instNao">Agora não</button></div></div></div>`}
 async function instalar(){if(!INST.ev)return;INST.ev.prompt();try{await INST.ev.userChoice}catch(e){}INST.ev=null;render()}
@@ -350,17 +373,112 @@ function lido(code){if(!SC)return;const agora=Date.now();if(code===SC.ult&&agora
  if(p.sab&&p.sab.length){fecharCamera();sabores(p);return}addPend(p);b.style.color='#7ff0b0';const q=S.pend.filter(i=>i.pid===p.id).reduce((t,i)=>t+i.q,0);b.textContent=`✓ ${p.nome}${q>1?' ('+q+')':''} · ${fm(p.preco)}`}
 /* ---------- tela ---------- */
 const ST={novo:'Esperando o caixa',aceito:'Lançado na comanda',recusado:'Recusado'};const STC={novo:'Conferindo o cupom',aceito:'Cupom aceito',recusado:'Cupom não aceito'};const STP={novo:'Pagamento avisado · o caixa vai conferir',aceito:'Pagamento confirmado pelo caixa',recusado:'Pagamento não confirmado'};
-function render(){const app=$('#app');const d=S.d;
+/* ---------- Peça e retire: só no APP da Adega (link fixo instalado). O link continua como está. ---------- */
+const APP=NO_APP||new URLSearchParams(location.search).get('app')==='1';
+const PRS={adega:{n:'Adega',i:'🍺'},mercearia:{n:'Mercearia',i:'🛒'},doceria:{n:'Doceria',i:'🍫'}};
+S.pr={aberto:false,etapa:'vitrine',setor:'',q:'',cart:{},quando:'15',hora:'',pag:'',idade:false,enviando:false};
+function prProds(){const cat=(S.d&&S.d.catalogo)||{};const semCtl=!!(cat.pr&&cat.pr.semCtl);
+ return prods().filter(p=>p.st&&PRS[p.st]&&!p.sem&&!(p.sab&&p.sab.length)&&(p.ctl?(+p.q>0):semCtl))}
+function prMax(p){return p.ctl?Math.min(24,+p.q||0):24}
+function prTotal(){const ps=prProds();return Math.round(Object.entries(S.pr.cart).reduce((t,[id,q])=>{const p=ps.find(x=>x.id===id);return t+(p?q*(+p.preco||0):0)},0)*100)/100}
+function prQtd(){return Object.values(S.pr.cart).reduce((a,b)=>a+b,0)}
+function prSituacao(r){return r.st==='pronta'?['PRONTO PARA RETIRAR','ok']:r.st==='nova'?['RECEBIDA · SEPARANDO','am']:r.st==='retirada'?['RETIRADA ✔','ok']:r.st==='cancelada'?['CANCELADA','no']:['EXPIROU','no']}
+function prEntradaHTML(c){if(!APP||!c||!c.rv)return '';const rs=c.res||[];
+ const env=((S.d&&S.d.pedidos)||[]).filter(p=>p.tipo==='reserva'&&p.status==='novo');
+ const cards=rs.map(r=>{const [t,k]=prSituacao(r);const cor=k==='ok'?'var(--ok)':k==='am'?'var(--accent)':'var(--line)';
+  return `<div class="prr" style="border-color:${cor}"><div class="prh"><b>🛍️ Reserva nº ${r.num}</b><span class="prst ${k}">${t}</span></div>
+   <div class="sub" style="margin-top:4px">${esc(r.it)} · <b>${fm(r.tot)}</b></div>
+   ${r.st==='nova'||r.st==='pronta'?`<div class="sub" style="margin-top:4px">Retirar ${esc(r.q)} · ${r.pag==='pix'?(r.pixOk?'pago no Pix ✔':'<b style="color:var(--danger)">falta pagar no Pix</b>'):'paga na retirada'}</div><div class="prcod">CÓDIGO ${esc(r.cod)}</div>`:''}
+   ${r.mot?`<div class="sub" style="margin-top:4px">Motivo: ${esc(r.mot)}</div>`:''}
+   ${r.pix&&(r.st==='nova'||r.st==='pronta')?`<div class="pix" style="margin-top:10px"><b>Pagar a reserva com Pix · ${fm(r.tot)}</b><div><div class="qr" data-rsvqr="${esc(r.pix)}"><span class="sub">Gerando QR…</span></div></div><button class="btn pri" data-rcp="${esc(r.pix)}">Copiar Pix copia e cola</button><button class="btn" style="margin-top:8px" data-rpg="${r.tot}">✓ Já paguei — avisar a Adega</button><div class="sub" style="margin-top:6px">A Adega separa a reserva depois que o Pix cair.</div></div>`:''}</div>`}).join('');
+ const pend=env.map(p=>`<div class="prr" style="border-color:var(--accent)"><div class="prh"><b>🛍️ Reserva enviada</b><span class="prst am">AGUARDANDO A ADEGA</span></div><div class="sub" style="margin-top:4px">${fm(+p.valor||0)} · a Adega confirma em instantes.</div></div>`).join('');
+ setTimeout(()=>document.querySelectorAll('[data-rsvqr]').forEach(el=>{if(!el.dataset.ok){el.dataset.ok=1;qrEm(el,el.dataset.rsvqr)}}),0);
+ return `${cards}${pend}<button class="prent" data-a="prAbrir"><span style="font-size:34px">🛍️</span><span style="flex:1;text-align:left"><b style="font-size:17px;display:block">Peça e retire</b><span style="font-size:13px;opacity:.92">Monte seu pedido e busque no balcão, sem fila.</span></span><span class="prbt">Fazer pedido</span></button>`}
+function prTelaHTML(c){const ps=prProds();const st=Object.keys(PRS).filter(k=>ps.some(p=>p.st===k));if(!S.pr.setor||(S.pr.setor!=='of'&&!st.includes(S.pr.setor)))S.pr.setor=st[0]||'of';
+ const topo=(t)=>`<div class="top"><button class="prvolta" data-a="${S.pr.etapa==='revisar'?'prVitrine':'prFechar'}" aria-label="Voltar">‹</button><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>${t}</h1></div></div>`;
+ const qn=prQtd(),tot=prTotal();const fotos=((S.d&&S.d.catalogo)||{}).promoFotos||{};
+ if(S.pr.etapa==='revisar'){const its=Object.entries(S.pr.cart).map(([id,q])=>({p:ps.find(x=>x.id===id),q})).filter(x=>x.p);const pl=!!c.pl;if(!pl)S.pr.pag='pix';else if(!S.pr.pag)S.pr.pag='retirada';
+  return topo('Sua reserva')+`<main style="padding-bottom:110px"><div class="card2">${its.map(x=>`<div class="prl"><span style="flex:1">${esc(x.p.nome)}<br><span class="sub">${fm(x.p.preco)} cada</span></span><span class="q"><button data-prm="${esc(x.p.id)}">−</button><b>${x.q}</b><button data-prp="${esc(x.p.id)}">+</button></span><b style="width:84px;text-align:right">${fm(x.q*x.p.preco)}</b></div>`).join('')}
+   <div class="prl" style="border-top:1px dashed var(--line);font-size:18px"><b style="flex:1">Total</b><b>${fm(tot)}</b></div></div>
+   <div class="card2"><b>Quando você vem buscar?</b><div class="prop">${[['15','Em 15 min'],['60','Em 1 hora'],['hora','Outro horário']].map(([k,l])=>`<button class="${S.pr.quando===k?'on':''}" data-prq="${k}">${l}</button>`).join('')}</div>
+   ${S.pr.quando==='hora'?`<input type="time" class="busca" id="prHora" value="${esc(S.pr.hora)}" style="margin-top:8px">`:''}
+   <b style="display:block;margin-top:14px">Como vai pagar?</b>${pl?`<div class="prop">${[['retirada','Na retirada'],['pix','Pix agora']].map(([k,l])=>`<button class="${S.pr.pag===k?'on':''}" data-prg="${k}">${l}</button>`).join('')}</div>`:`<div class="prop"><button class="on">Pix agora</button></div><div class="sub" style="margin-top:6px">Nas primeiras compras pelo app, o pagamento é no Pix antes. Depois você também pode pagar na retirada.</div>`}
+   <label class="pridade"><input type="checkbox" id="prIdade" ${S.pr.idade?'checked':''}><span>Tenho 18 anos ou mais. Vou mostrar um documento na retirada.</span></label></div>
+   <div class="sub" style="margin:0 6px">A Adega separa os produtos e avisa aqui quando estiver pronto. Sem entrega por enquanto: a retirada é no balcão.</div></main>
+   <div class="barra"><div class="in"><button class="btn pri prgo" data-a="prEnviar" ${S.pr.enviando||!its.length?'disabled':''}><span>${S.pr.enviando?'Enviando…':'Enviar reserva'}</span><span>${fm(tot)}</span></button></div></div>`}
+ const q=norm(S.pr.q);const lista=ps.filter(p=>(q?norm(p.nome).includes(q):(S.pr.setor==='of'?!!p.de:p.st===S.pr.setor)));
+ return topo('Peça e retire')+`<div class="prtabs">${st.map(k=>`<button class="${S.pr.setor===k&&!q?'on':''}" data-prs="${k}">${PRS[k].i} ${PRS[k].n}</button>`).join('')}${ps.some(p=>p.de)?`<button class="${S.pr.setor==='of'&&!q?'on':''}" data-prs="of">🔥 Ofertas</button>`:''}</div>
+  <main style="padding-top:6px;padding-bottom:110px"><input class="busca" id="prBusca" placeholder="🔍 Buscar produto" value="${esc(S.pr.q)}" autocomplete="off">
+  ${lista.length?lista.map(p=>{const n=S.pr.cart[p.id]||0;const f=fotos[p.id];return `<div class="prc"><div class="prft">${f?`<img src="${esc(f)}" alt="">`:(PRS[p.st]||{}).i||'🛍️'}</div><div style="flex:1;min-width:0"><b>${esc(p.nome)}</b><div class="prpr">${p.de?`<s>${fm(p.de)}</s> `:''}<b>${fm(p.preco)}</b>${p.ctl&&+p.q<=3?` <span class="prpo">últimas ${p.q}</span>`:''}</div></div>${n?`<span class="q"><button data-prm="${esc(p.id)}">−</button><b>${n}</b><button data-prp="${esc(p.id)}">+</button></span>`:`<button class="pradd" data-prp="${esc(p.id)}" aria-label="Adicionar ${esc(p.nome)}">+</button>`}</div>`}).join(''):`<div class="vazio">${ps.length?'Nada encontrado.':'Nenhum produto disponível no app agora.'}</div>`}</main>
+  ${qn?`<div class="barra"><div class="in"><button class="btn pri prgo" data-a="prRevisar"><span>Revisar reserva · ${qn} ${qn>1?'itens':'item'}</span><span>${fm(tot)}</span></button></div></div>`:''}`}
+async function prEnviar(){const c=(S.d&&S.d.dados)||{};if(S.pr.enviando)return;const h=document.getElementById('prHora');if(h)S.pr.hora=h.value;
+ if(!document.getElementById('prIdade')?.checked){toast('Confirme que tem 18 anos ou mais.',true);return}
+ const quando=S.pr.quando==='hora'?S.pr.hora:S.pr.quando;if(S.pr.quando==='hora'&&!/^\d{2}:\d{2}$/.test(quando||'')){toast('Escolha o horário em que vem buscar.',true);return}
+ const itens=Object.entries(S.pr.cart).filter(([,q])=>q>0).map(([pid,q])=>({pid,q}));if(!itens.length)return;
+ S.pr.enviando=true;render();
+ try{const pin=pinGuardado();const corpo={p_chave:CHAVE,p_itens:itens,p_quando:quando,p_pag:c.pl?S.pr.pag:'pix',p_valor:prTotal()};if(pin)corpo.p_pin=pin;const r=await rpc('comanda_reservar',corpo);
+  S.pr.enviando=false;if(r&&r.pin){await carregar(true);return}Object.assign(S.pr,{aberto:false,etapa:'vitrine',cart:{},q:'',idade:false});vibra([30,40,30]);toast('Reserva enviada! Acompanhe aqui o andamento.');scrollTo(0,0);await carregar(true)}
+ catch(e){S.pr.enviando=false;render();toast(e.message,true)}}
+function prClique(t){const a=t.closest('[data-a]');const v=a&&a.dataset.a;
+ if(v==='prAbrir'){S.pr.aberto=true;S.pr.etapa='vitrine';render();scrollTo(0,0);return true}
+ if(v==='prFechar'){S.pr.aberto=false;render();return true}
+ if(v==='prVitrine'){const h=document.getElementById('prHora');if(h)S.pr.hora=h.value;S.pr.idade=!!document.getElementById('prIdade')?.checked;S.pr.etapa='vitrine';render();return true}
+ if(v==='prRevisar'){S.pr.etapa='revisar';render();scrollTo(0,0);return true}
+ if(v==='prEnviar'){prEnviar();return true}
+ const ps=prProds();const b=t.closest('[data-prp],[data-prm],[data-prs],[data-prq],[data-prg],[data-rcp],[data-rpg]');if(!b)return false;
+ const keep=()=>{const h=document.getElementById('prHora');if(h)S.pr.hora=h.value;const i=document.getElementById('prIdade');if(i)S.pr.idade=i.checked};
+ if(b.dataset.prp){const p=ps.find(x=>x.id===b.dataset.prp);if(!p)return true;const n=S.pr.cart[p.id]||0;if(n>=prMax(p)){toast(p.ctl?`Só temos ${p.q} disponível agora.`:'Máximo de 24 por produto.',true);return true}keep();S.pr.cart[p.id]=n+1;vibra(15);render();return true}
+ if(b.dataset.prm){keep();const id=b.dataset.prm;const n=(S.pr.cart[id]||0)-1;if(n>0)S.pr.cart[id]=n;else delete S.pr.cart[id];if(S.pr.etapa==='revisar'&&!prQtd())S.pr.etapa='vitrine';render();return true}
+ if(b.dataset.prs){S.pr.setor=b.dataset.prs;S.pr.q='';render();return true}
+ if(b.dataset.prq){keep();S.pr.quando=b.dataset.prq;render();return true}
+ if(b.dataset.prg){keep();S.pr.pag=b.dataset.prg;render();return true}
+ if(b.dataset.rcp){try{navigator.clipboard.writeText(b.dataset.rcp);toast('Pix copiado. Cole no app do seu banco.')}catch(e){toast('Não consegui copiar.',true)}return true}
+ if(b.dataset.rpg){(async()=>{try{const pin=pinGuardado();const v=+b.dataset.rpg;await rpc('comanda_avisar_pago',pin?{p_chave:CHAVE,p_valor:v,p_pin:pin}:{p_chave:CHAVE,p_valor:v});toast('Avisamos a Adega. Assim que o Pix cair, a reserva é separada.')}catch(e){toast(e.message,true)}})();return true}
+ return false}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='prBusca'){S.pr.q=e.target.value;const pos=e.target.selectionStart;render();const i=document.getElementById('prBusca');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}}});
+
+/* ---- Cadastro pelo link do balcão (?cadastro=1): o cliente preenche e o caixa aprova ---- */
+const CAD_MODO=new URLSearchParams(location.search).get('cadastro')==='1';const CAD_TK='adega_cad_token';
+const CADS={st:null,enviando:false,erro:'',t:0};
+function cadTok(v){try{if(v===undefined)return localStorage.getItem(CAD_TK)||'';if(v)localStorage.setItem(CAD_TK,v);else localStorage.removeItem(CAD_TK)}catch(e){return ''}}
+function cadTopo(t){return `<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>${esc(t)}</h1></div></div>`}
+function cadTelaHTML(){const tk=cadTok();const st=CADS.st;
+ if(!tk)return cadTopo('Faça seu cadastro')+`<main><form class="cad" id="cadForm" novalidate>
+  <p class="sub" style="margin:0 0 14px">Com o cadastro você ganha um link só seu para acompanhar a comanda e pagar por Pix pelo celular.</p>
+  <label>Nome completo<input value="${esc((CADS.f||{}).nome||'')}" name="nome" autocomplete="name" required maxlength="80" placeholder="Como está no seu documento"></label>
+  <label>Apelido <span class="sub">(opcional)</span><input value="${esc((CADS.f||{}).apelido||'')}" name="apelido" maxlength="40" placeholder="Como te chamam aqui na Adega"></label>
+  <label>Celular com WhatsApp<input value="${esc((CADS.f||{}).tel||'')}" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 90000-0000"></label>
+  <label>Data de nascimento<input value="${esc((CADS.f||{}).nasc||'')}" name="nasc" type="date" required></label>
+  <label class="ck"><input type="checkbox" name="aceite" ${(CADS.f||{}).aceite?'checked':''}><span>Autorizo a Adega do Edu a guardar estes dados para o meu atendimento e para me mandar mensagens pelo WhatsApp. Posso pedir para apagar quando quiser.</span></label>
+  ${CADS.erro?`<div class="cad-err">${esc(CADS.erro)}</div>`:''}
+  <button class="btn pri" type="submit" ${CADS.enviando?'disabled':''}>${CADS.enviando?'Enviando…':'Enviar cadastro'}</button>
+  <p class="sub" style="text-align:center;margin-top:10px">Só para maiores de 18 anos.</p></form></main>`;
+ if(!st)return cadTopo('Seu cadastro')+`<main><div class="vazio">${esc(CADS.erro||'Carregando…')}</div></main>`;
+ if(st.status==='aprovado'&&st.chave)return cadTopo('Cadastro liberado')+`<main><div class="cad-ok"><div class="cad-ic">✓</div><b class="tt">Pronto, ${esc(String(st.nome||'').split(' ')[0])}!</b><p>Seu link pessoal já está liberado. Para entrar, use os <b>4 últimos números do seu celular</b>.</p>
+  <a class="btn pri" href="?k=${encodeURIComponent(st.chave)}" data-cad="abrir">Abrir minha comanda</a><p class="sub" style="margin-top:10px">Salve o link ou adicione à tela inicial: ele não muda.</p></div></main>`;
+ if(st.status==='recusado')return cadTopo('Seu cadastro')+`<main><div class="cad-ok"><b class="tt">Não foi possível liberar o cadastro.</b>${st.resposta?`<p>${esc(st.resposta)}</p>`:'<p>Fale com a gente no balcão.</p>'}<button class="btn" data-cad="novo">Fazer um novo cadastro</button></div></main>`;
+ return cadTopo('Cadastro enviado')+`<main><div class="cad-ok"><div class="cad-ic">✓</div><b class="tt">Recebemos seu cadastro, ${esc(String(st.nome||'').split(' ')[0])}!</b><p><b>Mostre esta tela no caixa</b> para liberar seu link. Assim que liberar, ele aparece aqui sozinho.</p><div class="cad-esp"><span class="pt"></span> Esperando o caixa</div></div></main>`}
+async function cadStatus(){const tk=cadTok();if(!tk)return;try{CADS.st=await rpc('comanda_cadastro_status',{p_token:tk});CADS.erro='';if(CADS.st&&CADS.st.status==='aprovado'&&CADS.st.chave){try{localStorage.setItem(APP_K,CADS.st.chave)}catch(e){}}}
+ catch(e){if(/cadastro|inválid|invalid/i.test(e.message)&&!/internet/.test(e.message)){cadTok('');CADS.st=null}CADS.erro=e.message}render()}
+async function cadEnviar(f){const fd=Object.fromEntries(new FormData(f).entries());CADS.f=fd;const tel=String(fd.tel||'').replace(/\D/g,'');
+ const nome=String(fd.nome||'').trim().replace(/\s+/g,' ');CADS.erro='';
+ if(nome.split(' ').length<2)CADS.erro='Escreva o nome completo (nome e sobrenome).';else if(tel.length<10||tel.length>13)CADS.erro='Confira o celular com DDD.';else if(!fd.nasc)CADS.erro='Informe a data de nascimento.';else if(!fd.aceite)CADS.erro='Para continuar, marque a autorização.';
+ if(CADS.erro){render();return}CADS.enviando=true;render();
+ try{const r=await rpc('comanda_cadastrar',{p_nome:nome,p_apelido:String(fd.apelido||'').trim()||null,p_tel:tel,p_nasc:fd.nasc,p_aceite:true});if(r&&r.token){cadTok(r.token);CADS.st={status:'novo',nome};vibra(40)}}
+ catch(e){CADS.erro=e.message}finally{CADS.enviando=false;render()}}
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='cadForm'){e.preventDefault();cadEnviar(e.target)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cad]');if(!b)return;if(b.dataset.cad==='novo'){cadTok('');CADS.st=null;CADS.erro='';render()}});
+function render(){const app=$('#app');const d=S.d;if(CAD_MODO){app.innerHTML=cadTelaHTML();return}
  if(S.pin){const foco=document.activeElement&&document.activeElement.id==='pinIn';app.innerHTML=pinHTML();const i=$('#pinIn');if(i){i.addEventListener('keydown',e=>{if(e.key==='Enter')pinEntrar()});if(foco||S.pin.tentou!==undefined)setTimeout(()=>i.focus(),30)}return}
- if(!d){app.innerHTML=`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>Minha comanda</h1></div></div><main><div class="vazio">${esc(S.erro||'Carregando…')}</div></main>`;return}
+ if(!d){app.innerHTML=`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>Minha comanda</h1></div></div><main><div class="vazio">${esc(S.erro||'Carregando…')}</div>${!CHAVE?`<a class="btn pri" style="margin-top:16px" href="?cadastro=1">Ainda não tenho cadastro</a>`:''}</main>`;return}
  const n=String(d.n).padStart(2,'0');const pessoal=d.n>=100000;
  if(!d.aberta&&d.aval){app.innerHTML=`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span>${pessoal?'':`<span class="x">· CARTÃO ${n}</span>`}</div><h1>Comanda encerrada</h1></div></div><main><div class="vazio" style="padding:18px 8px 6px">Obrigado pela visita! 🍻</div>${avHTML(d,true)}</main>`;return}
  if(!d.aberta){app.innerHTML=pessoal?`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>Comanda encerrada</h1></div></div><main><div class="vazio">Esta comanda foi quitada ou encerrada.<br>Obrigado pela preferência!</div></main>`:`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span><span class="x">· CARTÃO ${n}</span></div><h1>Cartão livre</h1></div></div><main><div class="vazio">Este cartão não está com uma comanda aberta.<br>Peça ao caixa para abrir a sua.</div></main>`;return}
- const c=d.dados||{};const ver=c.ver==1;appGuardarChave(c);
- if(c.vazio){app.innerHTML=`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>${esc(c.titulo||'Minha comanda')}</h1></div></div><main>${avHTML(d,true)}${retHTML(c)}${encHTML(c)}${c.cred&&c.cred.sd>0.004?`<div class="total"><span class="sub">Seu crédito na Adega</span><b style="color:var(--ok,#2f8a5c)">${fm(c.cred.sd)}</b></div><div class="sub" style="margin-top:6px">Nada em aberto agora. Na próxima compra, esse valor é abatido.</div>`:(c.enc&&c.enc.length?`<div class="sub" style="margin-top:10px">Nenhuma comanda aberta agora.</div>`:`<div class="vazio" style="font-size:18px">Você não tem nada em aberto na Adega 🍻<br><span class="sub">Quando tiver uma comanda aberta, ela aparece aqui.</span></div>`)}${credHTML(c.cred,'Histórico do seu crédito')}${waBtn(c)}${instHTML(c)}${promosHTML(c)}${jogoHTML(c)}${S.erro?`<div class="vazio err">${esc(S.erro)}</div>`:''}</main>`;return}
+ const c=d.dados||{};const ver=c.ver==1;if(S.pr.aberto&&APP&&c.rv&&c.fixo){app.innerHTML=prTelaHTML(c);return}appGuardarChave(c);
+ if(c.vazio){app.innerHTML=`<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span></div><h1>${esc(c.titulo||'Minha comanda')}</h1></div></div><main>${prEntradaHTML(c)}${avHTML(d,true)}${retHTML(c)}${encHTML(c)}${c.cred&&c.cred.sd>0.004?`<div class="total"><span class="sub">Seu crédito na Adega</span><b style="color:var(--ok,#2f8a5c)">${fm(c.cred.sd)}</b></div><div class="sub" style="margin-top:6px">Nada em aberto agora. Na próxima compra, esse valor é abatido.</div>`:(c.enc&&c.enc.length?`<div class="sub" style="margin-top:10px">Nenhuma comanda aberta agora.</div>`:`<div class="vazio" style="font-size:18px">Você não tem nada em aberto na Adega 🍻<br><span class="sub">Quando tiver uma comanda aberta, ela aparece aqui.</span></div>`)}${credHTML(c.cred,'Histórico do seu crédito')}${waBtn(c)}${instHTML(c)}${promosHTML(c)}${jogoHTML(c)}${S.erro?`<div class="vazio err">${esc(S.erro)}</div>`:''}</main>`;return}
  const pagos=c.pagos||[];const jaPago=pagos.reduce((t,p)=>t+(+p.v||0),0);const dia=x=>{const m=String(x||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:''};
  const grupos=[];for(const i of (c.itens||[])){const g=grupos.find(x=>x.d===(i.d||''));if(g)g.its.push(i);else grupos.push({d:i.d||'',its:[i]})}grupos.sort((a,b)=>a.d<b.d?1:-1);const ps=d.pedidos||[];const pt=S.pend.reduce((t,i)=>t+i.q*i.preco,0);const pq=S.pend.reduce((t,i)=>t+i.q,0);
- app.innerHTML=`${fitaHTML(c)}<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span>${pessoal?'':`<span class="x">· CARTÃO ${n}</span>`}</div><h1>${pessoal&&c.titulo?esc(c.titulo):'Minha comanda'}</h1></div></div><main>
+ app.innerHTML=`${fitaHTML(c)}<div class="top"><img class="logo" src="logo.jpg" alt="Adega do Edu"><div><div class="marca" aria-label="Adega do Edu"><span class="a">ADEGA</span><span class="d">DO</span><span class="e">Edu</span>${pessoal?'':`<span class="x">· CARTÃO ${n}</span>`}</div><h1>${pessoal&&c.titulo?esc(c.titulo):'Minha comanda'}</h1></div></div><main>${prEntradaHTML(c)}
   ${+c.usoCred>0?(devido(c)>0.004?`<div class="total"><span class="sub">Falta pagar</span><b>${fm(devido(c))}</b></div><div class="sub" style="margin-top:6px">Consumo de ${fm(c.tot)} − seu crédito de ${fm(c.usoCred)}. O crédito acabou.</div>`
    :`<div class="total"><span class="sub">Seu crédito agora</span><b style="color:var(--ok,#2f8a5c);white-space:nowrap">${fm(c.cred.sd-c.usoCred)}</b></div><div class="sub" style="margin-top:6px">Você tinha ${fm(c.cred.sd)}. O consumo de ${fm(c.tot)} já foi descontado: não precisa pagar nada agora.</div>`)
    :`<div class="total"><span class="sub">${pagos.length?'Falta pagar':'Total até agora'}</span><b>${fm(c.tot)}</b></div>`}
@@ -381,7 +499,7 @@ function render(){const app=$('#app');const d=S.d;
   <button class="btn pri" style="margin-top:10px" data-a="enviar" ${S.enviando?'disabled':''}>${S.enviando?'Enviando…':`Enviar pedido · ${nf(pq)} ${pq>1?'itens':'item'} · ${fm(pt)}`}</button></div></div>`:''}`}
 const _render=render;render=function(){const ci=$('#cupIn');const cv=ci?ci.value:'';const cf=ci&&document.activeElement===ci;_render();desenharPix();const n=$('#cupIn');if(n&&cv){n.value=cv}if(n&&cf)n.focus()};
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='cupIn'&&e.key==='Enter'){e.preventDefault();usarCupom()}});
-document.addEventListener('click',e=>{const t=e.target;const a=t.closest('[data-a]');const sv=t.closest('[data-av]');if(sv){const v=+sv.dataset.av;if(AV.nota&&(AV.nota>=4)!==(v>=4))AV.tags=[];const tx=document.getElementById('avCom');if(tx)AV.com=tx.value;AV.nota=v;vibra(15);render();return}
+document.addEventListener('click',e=>{const t=e.target;const a=t.closest('[data-a]');if(prClique(t))return;const sv=t.closest('[data-av]');if(sv){const v=+sv.dataset.av;if(AV.nota&&(AV.nota>=4)!==(v>=4))AV.tags=[];const tx=document.getElementById('avCom');if(tx)AV.com=tx.value;AV.nota=v;vibra(15);render();return}
  const st=t.closest('[data-avt]');if(st){const g=st.dataset.avt;const tx=document.getElementById('avCom');if(tx)AV.com=tx.value;AV.tags=AV.tags.includes(g)?AV.tags.filter(x=>x!==g):AV.tags.concat(g);render();return}
  if(a){const v=a.dataset.a;if(v==='avAbrir'){AV.aberto=true;render();const e=document.getElementById('aval');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(v==='avEnviar'){avEnviar();return}if(v==='avMudar'){const x=(S.d&&S.d.aval)||{};Object.assign(AV,{editar:true,nota:x.nota||0,tags:(x.tags||[]).slice(),com:x.comentario||''});render();return}
@@ -390,9 +508,9 @@ document.addEventListener('click',e=>{const t=e.target;const a=t.closest('[data-
  const m=t.closest('[data-m]');if(m){const i=S.pend[+m.dataset.m];if(i){i.q--;if(i.q<=0)S.pend.splice(+m.dataset.m,1);render()}return}
  const pl=t.closest('[data-pl]');if(pl){const i=S.pend[+pl.dataset.pl];if(i){i.q++;render()}}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S.pin)carregar(true)});
-setInterval(()=>{if(!document.hidden&&!SC&&!S.pin&&!document.querySelector('.ov')&&!AV.enviando&&!(document.activeElement&&document.activeElement.id==='avCom'))carregar(true)},8000);
+setInterval(()=>{if(!document.hidden&&!SC&&!S.pin&&!document.querySelector('.ov')&&!AV.enviando&&!(document.activeElement&&['avCom','prBusca','prHora'].includes(document.activeElement.id))&&!(S.pr.aberto&&S.pr.etapa==='revisar'))carregar(true)},8000);
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='avCom')AV.com=e.target.value});
-carregar();
+if(CAD_MODO){render();cadStatus()}else carregar();
 </script>
 </body>
 </html>
