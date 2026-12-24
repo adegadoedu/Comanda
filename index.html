@@ -482,16 +482,18 @@ function render(){const app=$('#app');const d=S.d;if(CAD_MODO){app.innerHTML=cad
   ${+c.usoCred>0?(devido(c)>0.004?`<div class="total"><span class="sub">Falta pagar</span><b>${fm(devido(c))}</b></div><div class="sub" style="margin-top:6px">Consumo de ${fm(c.tot)} − seu crédito de ${fm(c.usoCred)}. O crédito acabou.</div>`
    :`<div class="total"><span class="sub">Seu crédito agora</span><b style="color:var(--ok,#2f8a5c);white-space:nowrap">${fm(c.cred.sd-c.usoCred)}</b></div><div class="sub" style="margin-top:6px">Você tinha ${fm(c.cred.sd)}. O consumo de ${fm(c.tot)} já foi descontado: não precisa pagar nada agora.</div>`)
    :`<div class="total"><span class="sub">${pagos.length?'Falta pagar':'Total até agora'}</span><b>${fm(c.tot)}</b></div>`}
-  ${cupomHTML(c,ps)}
-  ${pagos.length?`<div class="h2">Já pago · ${fm(jaPago)}</div><div class="pagos">${pagos.map(p=>`<div class="it"><span>${dia(p.d)} · ${esc(p.f)}</span><span class="v">${fm(p.v)}</span></div>`).join('')}</div>`:''}
-  ${ver?pixHTML(c):''}
+  ${ver?'':cupomHTML(c,ps)}
+  ${!ver&&pagos.length?`<div class="h2">Já pago · ${fm(jaPago)}</div><div class="pagos">${pagos.map(p=>`<div class="it"><span>${dia(p.d)} · ${esc(p.f)}</span><span class="v">${fm(p.v)}</span></div>`).join('')}</div>`:''}
   ${S.erro?`<div class="vazio" style="color:var(--danger)">${esc(S.erro)}</div>`:''}
   ${ver?(c.desde?`<div class="sub" style="margin-top:8px">Comanda aberta desde ${dia(c.desde)}.</div>`:''):`<div class="row" style="margin-top:14px"><button class="btn pri" data-a="cam">📷 Ler produto</button><button class="btn" data-a="lista">Procurar pelo nome</button></div>
   <div class="sub" style="margin-top:8px">Os itens que você pedir aparecem aqui assim que o caixa confirmar.</div>`}
   ${ps.length?`<div class="h2">${ps.every(p=>p.tipo!=='itens'&&p.tipo)?'Seus avisos':'Seus pedidos'}</div>${ps.slice(0,5).map(p=>p.tipo==='cupom'?`<div class="ped"><div class="st ${esc(p.status)}">${esc(STC[p.status]||p.status)}${p.resposta&&p.status!=='novo'?' · '+esc(p.resposta):''}</div><div>Cupom ${esc(p.codigo||'')}</div></div>`:p.tipo==='pago'?`<div class="ped"><div class="st ${esc(p.status)}">${esc(STP[p.status]||p.status)}${p.status==='recusado'&&p.resposta?' · '+esc(p.resposta):''}</div><div>Pix de ${fm(p.valor)}</div></div>`:`<div class="ped"><div class="st ${esc(p.status)}">${esc(ST[p.status]||p.status)}${p.status==='recusado'&&p.resposta?' · '+esc(p.resposta):''}</div><div>${(p.itens||[]).map(it=>{const pr=prods().find(x=>x.id===it.pid);return esc(nf(it.q)+'× '+(pr?pr.nome:'produto')+(it.sabor?' · '+it.sabor:''))}).join(', ')}</div></div>`).join('')}`:''}
   <div class="h2">${c.cred?'Seu consumo':'Na comanda'} (${nf(c.qtd||0)})</div>
   ${(c.itens||[]).length?(grupos.length>1||ver?grupos.map(g=>`<div class="sub" style="margin:12px 0 4px;font-weight:700">${g.d?dia(g.d):'Sem data'} · ${fm(g.its.reduce((t,i)=>t+i.q*i.v,0))}</div><div class="itens">${g.its.map(i=>`<div class="it" style="align-items:flex-start"><span>${esc(i.nome)}<br><span class="sub">${nf(i.q)} × ${fm(i.v)}</span></span><span class="v">${fm(i.q*i.v)}</span></div>`).join('')}</div>`).join(''):`<div class="itens">${c.itens.map(i=>`<div class="it" style="align-items:flex-start"><span>${esc(i.nome)}<br><span class="sub">${nf(i.q)} × ${fm(i.v)}</span></span><span class="v">${fm(i.q*i.v)}</span></div>`).join('')}</div>`):'<div class="vazio">Nada lançado ainda.</div>'}
-  ${ver?'':pixHTML(c)}
+  ${ver&&pagos.length?`<div class="h2">Já pago · ${fm(jaPago)}</div><div class="pagos">${pagos.map(p=>`<div class="it"><span>${dia(p.d)} · ${esc(p.f)}</span><span class="v">${fm(p.v)}</span></div>`).join('')}</div>`:''}
+  ${ver&&((c.pix&&c.pix.copia&&devido(c)>0.004)||!c.cup)?`<div class="h2">Pagamento</div>`:''}
+  ${ver?cupomHTML(c,ps):''}
+  ${pixHTML(c)}
   ${credHTML(c.cred,'Histórico do seu crédito',+c.usoCred>0?{aberto:1,d:(c.itens||[]).map(i=>i.d).filter(Boolean).sort().pop()||c.desde,t:'-',v:+c.usoCred,sd:Math.round((c.cred.sd-c.usoCred)*100)/100}:null)}
   ${avHTML(d,false)}
   <div class="sub" style="margin-top:14px;text-align:center">Atualizado automaticamente.${c.pix&&c.pix.copia?'':' Pagamento no caixa.'}</div>${retHTML(c)}${encHTML(c)}${jogoHTML(c)}${waBtn(c)}${promosHTML(c)}${instHTML(c)}</main>
